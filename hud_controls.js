@@ -45,6 +45,17 @@ function setToggleState(btn, isOn, i18nKeyOn, i18nKeyOff) {
     btn.classList.toggle("is-on", !!isOn);
   }
 
+function updateTooltip(btn, i18nKey) {
+  if (!btn) return;
+  btn.dataset.tooltip = t(i18nKey);
+}
+
+function updateToggleTooltip(btn, isOn, i18nKeyOn, i18nKeyOff) {
+  if (!btn) return;
+  const key = isOn ? i18nKeyOn : i18nKeyOff;
+  btn.dataset.tooltip = t(key);
+}
+
   function applyHudState(hud, btnToggleHud) {
     hud.classList.toggle("collapsed", hudCollapsed);
 
@@ -138,9 +149,29 @@ export function initHudControls() {
   const btnFreeDeleteEdge = document.getElementById("freeDeleteEdge");
   const btnFreeShowEdgeMetrics = document.getElementById("freeShowEdgeMetrics");
 
-  
+  // Получаем элементы HUD (используются в initializeTooltips)
+  const hud = document.getElementById("hud");
+  const btnToggleHud = document.getElementById("toggleHud");
+  const btnToggleCompanies = document.getElementById("toggleCompanies");
+  const btnToggleTheme = document.getElementById("toggleTheme");
+  const btnUndoPop = document.getElementById("undoPop");
 
-
+  // Инициализируем тултипы для всех кнопок
+  const initializeTooltips = () => {
+    updateTooltip(btnUndoPop, "hud.undoSector");
+    updateTooltip(btnToggleTheme, "hud.theme");
+    updateTooltip(btnExitFreeMode, "hud.exitFreeMode");
+    updateTooltip(btnToggleFreeLabels, "hud.labels.on");
+    updateTooltip(btnToggleEdgeDraw, "hud.edgeDraw.on");
+    updateTooltip(btnFreeHideMode, "hud.hideSector.on");
+    updateTooltip(btnFreeUndoPop, "hud.undoSector");
+    updateTooltip(btnSaveFreeConfig, "hud.saveConfigLabel");
+    updateTooltip(btnLoadFreeConfig, "hud.loadConfigLabel");
+    updateTooltip(btnFreeClearEdges, "hud.clearEdges");
+    updateTooltip(btnFreeDeleteEdge, "hud.deleteEdge.on");
+    updateTooltip(btnFreeShowEdgeMetrics, "hud.showEdgeMetric.on");
+    updateTooltip(btnToggleTheme2, "hud.theme");
+  };
 
 function applyEdgeDeleteUI() {
     if (!btnFreeDeleteEdge) return;
@@ -464,7 +495,7 @@ if (btnFreeDeleteEdge) {
 
   if (btnToggleTheme2) btnToggleTheme2.addEventListener("click", () => toggleTheme());
 
-    function applyFreeModeUI() {
+  function applyFreeModeUI() {
     if (!btnToggleFreeMode) return;
     setToggleState(
       btnToggleFreeMode,
@@ -474,12 +505,7 @@ if (btnFreeDeleteEdge) {
     );
   }
 
-
-  const hud = document.getElementById("hud");
-  const btnToggleHud = document.getElementById("toggleHud");
-  const btnToggleCompanies = document.getElementById("toggleCompanies");
-  const btnToggleTheme = document.getElementById("toggleTheme");
-  const btnUndoPop = document.getElementById("undoPop");
+  const hudNormal = document.getElementById("hudNormal");
 
   if (btnUndoPop) {
     btnUndoPop.addEventListener("click", restoreLastPopped);
@@ -519,6 +545,9 @@ if (btnFreeDeleteEdge) {
   applyEdgeDeleteUI();
   setupCustomMetricSelect();
   applyShowEdgeMetricsUI();
+  
+  // Инициализируем тултипы для всех кнопок при старте
+  initializeTooltips();
 
   // Инициализация языкового селектора
   initLangSelector();
@@ -533,6 +562,21 @@ if (btnFreeDeleteEdge) {
     applyFreeHideModeUI();
     applyEdgeDeleteUI();
     applyShowEdgeMetricsUI();
+    
+    // Обновляем тултипы для всех кнопок
+    updateTooltip(btnUndoPop, "hud.undoSector");
+    updateTooltip(btnToggleTheme, "hud.theme");
+    updateTooltip(btnExitFreeMode, "hud.exitFreeMode");
+    updateTooltip(btnToggleFreeLabels, "hud.labels.on");
+    updateTooltip(btnToggleEdgeDraw, "hud.edgeDraw.on");
+    updateTooltip(btnFreeHideMode, "hud.hideSector.on");
+    updateTooltip(btnFreeUndoPop, "hud.undoSector");
+    updateTooltip(btnSaveFreeConfig, "hud.saveConfigLabel");
+    updateTooltip(btnLoadFreeConfig, "hud.loadConfigLabel");
+    updateTooltip(btnFreeClearEdges, "hud.clearEdges");
+    updateTooltip(btnFreeDeleteEdge, "hud.deleteEdge.on");
+    updateTooltip(btnFreeShowEdgeMetrics, "hud.showEdgeMetric.on");
+    updateTooltip(btnToggleTheme2, "hud.theme");
     
     // Обновляем опции метрик в кастомном селекте
     const freeMetricSelect = document.getElementById("freeMetricSelect");
